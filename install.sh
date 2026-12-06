@@ -73,6 +73,26 @@ if [[ -f "$ASSET_SRC/wallpaper.jpg" && ! -e "$HOME/wallpaper.jpg" ]]; then
     echo "==> Placed wallpaper at $HOME/wallpaper.jpg"
 fi
 
+# --------------------------------------------------------------- home files
+if [[ -d "$REPO_DIR/home" ]]; then
+    echo "==> Installing home dotfiles (.bashrc etc.) ..."
+    while IFS= read -r -d '' src; do
+        name="$(basename "$src")"
+        dest="$HOME/$name"
+
+        if [[ -e "$dest" || -L "$dest" ]]; then
+            mkdir -p "$BACKUP_DIR"
+            mv "$dest" "$BACKUP_DIR/$name"
+        fi
+
+        if [[ $LINK_MODE -eq 1 ]]; then
+            ln -s "$src" "$dest"
+        else
+            cp -a "$src" "$dest"
+        fi
+    done < <(find "$REPO_DIR/home" -maxdepth 1 -type f -print0)
+fi
+
 # ------------------------------------------------ hardcoded path fixup
 # Configs were written with /home/khang baked in; rewrite for the current user.
 if [[ $LINK_MODE -eq 0 && "$HOME" != "/home/khang" ]]; then

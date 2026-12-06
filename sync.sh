@@ -25,5 +25,21 @@ if [[ -f "$HOME/wallpaper.jpg" ]]; then
     cp -f "$HOME/wallpaper.jpg" "$REPO_DIR/assets/wallpaper.jpg"
 fi
 
+if [[ -d "$REPO_DIR/home" ]]; then
+    while IFS= read -r -d '' src; do
+        name="$(basename "$src")"
+        live="$HOME/$name"
+
+        [[ -e "$live" ]] || continue
+        if [[ -L "$live" ]]; then
+            echo "skip $name (symlinked to the repo already)"
+            continue
+        fi
+
+        cp -a "$live" "$src"
+        echo "synced $name"
+    done < <(find "$REPO_DIR/home" -maxdepth 1 -type f -print0)
+fi
+
 echo
 echo "Done. Now: git add -A && git commit -m 'update dotfiles'"
