@@ -36,10 +36,4 @@ Existing configs are backed up to `~/.config-backup-<timestamp>` first.
 
 - Not included: AUR stuff (e.g. the Thorium browser) – install those yourself.
 - Fonts: `ttf-jetbrains-mono-nerd` (waybar/fastfetch/bluetui icons depend on it).
-- Configs reference `/home/khang`; `install.sh` rewrites paths for other users.
-
-### Running it on an old MacBook Air (6,1)
-
-1. You need Arch/EndeavourOS installed first (Hyprland is Wayland/Linux only – no macOS).
-2. Wi-Fi on those Macs is Broadcom → `broadcom-wl-dkms` from the AUR.
-3. Haswell Intel graphics can run Hyprland but will be slow – expect low FPS; disable blur/animations if it crawls.
+- Configs reference `~/`; `install.sh` rewrites paths for other users.
