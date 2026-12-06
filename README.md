@@ -1,10 +1,10 @@
-# Hyprland Rice 🌸
+# Hyprland(larp larp larp larp) Rice :P
 
-My personal Hyprland dotfiles. Wayland, Tokyo Night colors, minimal daemons.
+My personal Hyprland dotfiles. Wayland, Sou-vibed colors, minimal daemons.
 
 ## Install
 
-Requires an Arch-based distro (EndeavourOS, Arch, ...).
+Requires an Arch-based distro(ofc yes)
 
 ```bash
 git clone <this-repo> ~/dotfiles
