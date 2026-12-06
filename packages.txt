@@ -1,0 +1,61 @@
+# Hyprland rice – core packages (official repos only)
+# installed with: sudo pacman -S --needed - < packages.txt
+
+# Hyprland session
+hyprland
+hyprpaper
+hypridle
+hyprlock
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+polkit
+swaybg
+uwsm
+
+# Bar & launcher
+waybar
+wofi
+swaync
+wlogout
+
+# Terminal & apps
+kitty
+dolphin
+fastfetch
+
+# Input method
+fcitx5
+fcitx5-gtk
+fcitx5-qt
+fcitx5-configtool
+
+# Bluetooth & network
+bluetui
+bluez
+bluez-utils
+networkmanager
+
+# Lock screen
+gtklock
+
+# Screenshots
+grim
+slurp
+satty
+wl-clipboard
+
+# Clipboard / media / power
+cliphist
+brightnessctl
+playerctl
+power-profiles-daemon
+
+# Audio
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+
+# Fonts
+ttf-jetbrains-mono-nerd

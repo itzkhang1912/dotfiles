@@ -1,0 +1,193 @@
+{
+    "height": 30,
+    "spacing": 4,
+    "modules-left": [
+        "cpu",
+        "memory",
+        "temperature",
+        "network",
+        "tray",
+        "custom/bluetooth",
+        "power-profiles-daemon",
+        "idle_inhibitor"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "backlight",
+        "keyboard-state",
+        "battery",
+        "clock",
+        "custom/notification",
+        "custom/power"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "urgent": "",
+            "focused": "",
+            "default": ""
+        }
+    },
+    "keyboard-state": {
+        "numlock": true,
+        "capslock": true,
+        "format": "{name}{icon}",
+        "format-icons": {
+            "locked": "",
+            "unlocked": ""
+        }
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "󰅶",
+            "deactivated": "󰛊"
+        },
+        "tooltip-format-activated": "Caffeine mode: Enabled",
+        "tooltip-format-deactivated": "Caffeine mode: Disabled",
+        "on-click": "/home/khang/.config/hypr/caffeine.sh"
+    },
+    "custom/bluetooth": {
+        "exec": "/home/khang/.config/hypr/bt-status.py",
+        "return-type": "json",
+        "interval": 15,
+        "signal": 8,
+        "on-click": "if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off; else bluetoothctl power on; fi; sleep 0.5; pkill -SIGRTMIN+8 waybar",
+        "on-click-right": "kitty --class scratchpad -e bluetui"
+    },
+    "network": {
+        "on-click": "nmcli radio wifi toggle",
+        "on-click-right": "kitty --class scratchpad -e nmtui",
+        "format-wifi": "{essid} ({signalStrength}%)",
+        "format-ethernet": "{ipaddr}/{cidr} 󰈀",
+        "format-linked": "{ifname} (No IP) 󰈀",
+        "format-disconnected": "Disconnected 󰖪",
+        "format-disabled": "Wi-Fi: OFF 󰖪",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\nInterface: {ifname}\nIP: {ipaddr}/{cidr}\nFreq: {frequency} GHz",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click-middle": "xdg-open http://$(ip route show default | awk '/default/ {print $3}')"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
+    },
+    "clock": {
+        "interval": 30,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b %Y}",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "format": {
+                "months": "<span color='#7aa2f7'><b>{}</b></span>",
+                "days": "<span color='#c0caf5'>{}</span>",
+                "weeks": "<span color='#565f89'><b>W{}</b></span>",
+                "weekdays": "<span color='#e0af68'><b>{}</b></span>",
+                "today": "<span color='#f7768e'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+    "cpu": {
+        "format": "{usage}% "
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        "critical-threshold": 80,
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["󰉬", "", "󰉪"]
+    },
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "min-brightness": 1,
+        "on-scroll-up": "/home/khang/.config/hypr/osd.sh brightness-up",
+        "on-scroll-down": "/home/khang/.config/hypr/osd.sh brightness-down"
+    },
+    "battery": {
+        "bat": "BAT0",
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "events": {
+            "on-discharging-warning": "notify-send -u normal 'Low battery' '30% left - time to find a charger'",
+            "on-discharging-critical": "notify-send -u critical 'Battery critical' '15% left - plug in now!'",
+            "on-charging-100": "notify-send 'Battery full' 'You can unplug the charger'"
+        },
+        "format": "{capacity}% {icon}",
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        },
+        "tooltip-format": "{timeTo} | {power} W | health {health}%"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "🔇︎",
+        "format-icons": {
+            "default": ["🔈︎", "🔉︎", "🔊︎"]
+        },
+        "on-click": "pavucontrol",
+        "on-scroll-up": "/home/khang/.config/hypr/osd.sh volume-up",
+        "on-scroll-down": "/home/khang/.config/hypr/osd.sh volume-down"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "wlogout"
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#f7768e'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#f7768e'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='#f7768e'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='#f7768e'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    }
+}

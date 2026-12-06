@@ -1,0 +1,21 @@
+# bluetui keybindings
+# Every binding is a SINGLE character (that's all the config supports).
+
+# s = scan / stop scanning
+toggle_scanning = "s"
+
+# Esc quits bluetui (default: false)
+esc_quit = true
+
+[adapter]
+# p = pairing mode, o = adapter power, d = discovery
+toggle_pairing = "p"
+toggle_power = "o"
+toggle_discovery = "d"
+
+[paired_device]
+# u = unpair, t = trust, f = favorite, e = rename
+unpair = "u"
+toggle_trust = "t"
+toggle_favorite = "f"
+rename = "e"

@@ -1,0 +1,161 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.85);
+    border-bottom: 2px solid rgba(122, 162, 247, 0.3);
+    color: #c0caf5;
+    transition-property: background-color;
+    transition-duration: .3s;
+}
+
+/* Workspace styling */
+#workspaces button {
+    padding: 0 6px;
+    background-color: transparent;
+    color: #7aa2f7;
+    border-radius: 4px;
+    margin: 4px 2px;
+}
+
+#workspaces button:hover {
+    background: rgba(122, 162, 247, 0.2);
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background: #7aa2f7;
+    color: #1a1b26;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background-color: #f7768e;
+    color: #1a1b26;
+}
+
+/* Group modules */
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#tray,
+#custom-bluetooth,
+#custom-language-state,
+#mode,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-power,
+#custom-notification,
+#keyboard-state {
+    background-color: rgba(41, 42, 60, 0.6);
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 6px;
+    color: #c0caf5;
+}
+
+/* Specific module states */
+#battery.warning {
+    color: #e0af68;
+}
+
+#battery.critical:not(.charging) {
+    color: #f7768e;
+    font-weight: bold;
+}
+
+#pulseaudio.muted {
+    color: #f7768e;
+}
+
+#network.disconnected {
+    color: #f7768e;
+}
+
+#network.disabled {
+    color: #f7768e;
+}
+
+#custom-power {
+    color: #f7768e;
+    margin-right: 6px;
+}
+
+/* Paddings */
+#custom-language-state {
+    padding-left: 6px;
+    padding-right: 6px;
+    color: #7aa2f7;
+}
+
+#temperature {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+#memory {
+    padding-left: 4px;
+    padding-right: 8px;
+}
+
+#cpu {
+    padding-left: 4px;
+    padding-right: 8px;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+#custom-notification {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+#battery {
+    padding-right: 8px;
+    padding-left: 4px;
+}
+
+#keyboard-state {
+    padding-right: 2px;
+    padding-left: 2px;
+}
+
+#keyboard-state > label {
+    padding: 0 2px;
+    margin: 0 1px;
+}
+
+#keyboard-state > label.locked {
+    background: rgba(122, 162, 247, 0.2);
+    border-radius: 4px;
+}
+
+#power-profiles-daemon.performance {
+    color: #e0af68;
+}
+
+#power-profiles-daemon.balanced {
+    color: #7aa2f7;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #9ece6a;
+}
+
+#custom-bluetooth.on {
+    color: #7aa2f7;
+}
+
+#custom-bluetooth.off {
+    color: #565f89;
+}

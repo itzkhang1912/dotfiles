@@ -1,0 +1,35 @@
+# swaylock – Tokyo Night theme matching the rest of the rice
+color=1a1b26
+image=/home/khang/wallpaper.jpg
+scaling=fill
+
+# extras
+clock
+timestr=%H:%M
+datestr=%A, %d %B
+indicator
+show-failed-attempts
+
+# fonts / indicator
+font=JetBrainsMono Nerd Font
+font-size=32
+indicator-radius=120
+indicator-thickness=8
+
+# colors (rrggbb[aa])
+ring-color=7aa2f7
+ring-clear-color=c0caf5
+ring-ver-color=7aa2f7
+ring-wrong-color=f7768e
+key-hl-color=9ece6a
+bs-hl-color=f7768e
+separator-color=00000000
+line-color=00000000
+inside-color=1a1b26dd
+inside-clear-color=1a1b26dd
+inside-ver-color=7aa2f7dd
+inside-wrong-color=f7768edd
+text-color=c0caf5
+text-clear-color=c0caf5
+text-ver-color=1a1b26
+text-wrong-color=1a1b26
