@@ -1,0 +1,8 @@
+fcitx5-lotus
+iwgtk
+nmsurf
+ookla-speedtest-bin
+orchis-theme-git
+plymouth-theme-endeavouros
+thorium-browser-avx2-bin
+wofi-emoji
